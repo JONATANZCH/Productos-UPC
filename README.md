@@ -130,6 +130,18 @@ Todas las peticiones llevan `X-Jwt-Secret`. En GET el token va en
 - Especificación (SDD): [docs/spec](docs/spec/README.md)
 - Documentación del uso de IA: [ia/README.md](ia/README.md)
 
+## Estado de avance
+Entrega con el tiempo límite. Ajusta las casillas según lo que funcione:
+- [x] Especificación SDD (docs/spec/)
+- [x] Base de datos, proyecto NestJS y modelo (T1, T2)
+- [ ] Carga inicial del CSV (T3 a T5)
+- [ ] Autenticación JWT y roles (T6, T7)
+- [ ] API de productos y categorías (T8 a T12)
+- [ ] Front en Next.js (T13 a T17)
+
+Lo pendiente está especificado en docs/spec/tasks.md. Los comandos marcados con
+[VERIFICAR] no se llegaron a comprobar.
+
 ## Supuestos y decisiones
 [Pega aquí la sección "Supuestos y decisiones" que ya tienes, y añade la D11:
 el borrado es GET y no admite body, por eso el token se acepta en Authorization.]

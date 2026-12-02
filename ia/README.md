@@ -1,28 +1,28 @@
 # Uso de IA en la prueba
 
 ## Herramientas
-- Chat de IA (Perplexity): apoyo en la planificación y en el borrador de la spec.
-- Cursor: implementación del código por tareas.
+- Chat de IA (Perplexity): apoyo en la planificación y en el borrador de la spec SDD.
+- Cursor (plan gratuito): implementación del código por tareas.
 
 ## Metodología
 Spec-Driven Development: constitution -> spec -> plan -> tasks -> código.
-Cada tarea se pidió a la IA con la spec como contexto y se revisó el diff.
+La especificación final está en docs/spec/. Cada tarea se pidió a Cursor con la spec
+adjunta y se revisó el diff antes de hacer commit.
 
-## Estructura
-- prompts/: prompts usados (uno por archivo, numerados).
-- planes/: borradores originales generados por la IA.
-- docs/spec/: versión final vigente que sigo.
+## Prompts y planes
+- prompts/: prompts enviados a Cursor, numerados.
+- planes/: planes generados por Cursor antes de programar (si los hubo).
 
 ## Qué acepté, modifiqué y descarté
 
 | Qué | Decisión | Por qué |
 |---|---|---|
-| Estructura docs/spec + ia/planes duplicando archivos | Descartado | Duplicaba y se desincronizaría; ahora ia/planes guarda solo borradores originales |
-| source_row como clave de idempotencia | Aceptado | El Id del CSV está repetido y el UPC también |
-| Id 103: rellenar con ceros el UPC de 11 dígitos | Modificado (D2) | Inventa datos; upc_code queda NULL y se conserva upc_raw |
-| Staging table para la carga (enfoque "producción") | Descartado | Costo en tiempo sin cambiar el resultado evaluado; se documenta como mejora |
-| Error 500 con stack completo | Aceptado con riesgo (D8) | El PDF lo exige; se documenta como riesgo de seguridad |
-| [Agrega lo que cambies al revisar el código generado] | | |
+| Duplicar la spec en docs/spec/ e ia/planes/ | Descartado | Crea archivos que se desincronizan |
+| source_row como clave de idempotencia | Aceptado | El Id y el UPC del CSV se repiten |
+| Rellenar con ceros el UPC de 11 dígitos (Id 103) | Descartado (D2) | Inventa datos; queda NULL y se conserva upc_raw |
+| Staging table para la carga | Descartado | Costo en tiempo; se documenta como mejora |
+| Error 500 con stack | Aceptado con riesgo (D8) | Lo exige el PDF |
+| Token en body para el borrado por GET | Modificado (D11) | GET no admite body; se acepta en Authorization |
 
-## Revisión de lo generado
-[Anota hallazgos reales: errores que detectaste en el código de la IA y cómo los corregiste.]
+## Limitaciones
+Por tiempo, no se completó todo lo planeado. Ver "Estado de avance" en el README raíz.
