@@ -23,6 +23,7 @@ adjunta y se revisó el diff antes de hacer commit.
 | Staging table para la carga | Descartado | Costo en tiempo; se documenta como mejora |
 | Error 500 con stack | Aceptado con riesgo (D8) | Lo exige el PDF |
 | Token en body para el borrado por GET | Modificado (D11) | GET no admite body; se acepta en Authorization |
+| Conteo de subcategorías (17) | Verificado | Comprobé contra el CSV: 19 valores distintos menos la vacía (Id 114) y `lac-yog`, que normaliza a `LAC-YOG`. La carga es correcta |
 
 ## Limitaciones
 Por tiempo, no se completó todo lo planeado. Ver "Estado de avance" en el README raíz.
