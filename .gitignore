@@ -36,6 +36,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# api
+api/node_modules/
+api/dist/
+api/coverage/
+
 # End of https://www.toptal.com/developers/gitignore/api/nextjs
 
 
