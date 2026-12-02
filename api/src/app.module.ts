@@ -5,6 +5,7 @@ import {
   createTypeOrmOptions,
   rootEnvFilePath,
 } from './database/typeorm.options';
+import { LoadModule } from './load/load.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import {
       useFactory: (config: ConfigService) =>
         createTypeOrmOptions(config.getOrThrow<string>('DATABASE_URL')),
     }),
+    LoadModule,
   ],
 })
 export class AppModule {}
